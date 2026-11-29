@@ -348,7 +348,7 @@ Về runtime, single-process augmentation và compile-off là lựa chọn phụ
 
 **Validation:** toàn bộ **263 unit tests PASS (29,132 giây)** trong `exchange-stage2`; E1–E5 evidence audit tiếp tục **PASS 111 output hashes +142 cache hashes**. Hai default synthetic smoke receipts được kiểm tra độc lập **22 output/cache hashes** cùng code hashes. Hai active E6 training manifests có **9/9 source hashes mỗi member** vẫn khớp. Không đổi số optimizer updates, sampling, threshold hoặc checkpoint policy của E6.
 
-Count smoke ban đầu gặp scipy line-search `ABNORMAL` ở analytic gradient khoảng `6e−9`. Code mới tự xác minh stationarity và ghi native solver status, chỉ chấp nhận dưới `1e−7`; regression tests từ chối nghiệm không stationary hoặc Jacobian giả. Failed smoke được giữ ở `/tmp/exchange-count-smoke-v1`; successful final smoke ở `outputs/smoke_count_ablation/`. Việc này không sửa optimizer/control v4 đã frozen.
+Count smoke ban đầu gặp scipy line-search `ABNORMAL` ở analytic gradient khoảng `6e−9`. Code mới tự xác minh stationarity và ghi native solver status, chỉ chấp nhận dưới `1e−7`; regression tests từ chối nghiệm không stationary hoặc Jacobian giả. Failed smoke được giữ ở `/tmp/exchange-count-smoke-v1`; successful final smoke đã chạy tại `outputs/smoke_count_ablation/` rồi được dọn như output kiểm tra có thể tạo lại. Việc này không sửa optimizer/control v4 đã frozen.
 
 Trong review chéo, cache/resume evaluator được bổ sung payload digest và incremental manifest hashes; output overrides chỉ dùng namespace riêng; omission CI có explicit status khi bootstrap thiếu positive CT hoặc guard infeasible. Không bỏ các draws đó để tạo CI thuận lợi.
 

@@ -28,9 +28,9 @@ Figures are regenerated from saved artifacts with the scripts in
 
 ```bash
 cd scripts/paper_figures
-python fig1_concept.py ../../outputs/paper_figures_v1/039_1.npz ../../outputs/paper_figures_v1/fig1_concept.pdf
-python fig2_evidence.py ../../outputs/stage3_h1_v2 ../../outputs/paper_figures_v1/fig2_evidence.pdf
-python fig3_examples.py ../../outputs/stage3_h1_v2 ../../outputs/paper_figures_v1/fig3_examples.pdf
+python fig1_concept.py ../../outputs/paper_figures_v1/039_1.npz ../../paper/figures/fig1_concept.pdf
+python fig2_evidence.py ../../outputs/stage3_h1_v2 ../../paper/figures/fig2_evidence.pdf
+python fig3_examples.py ../../outputs/stage3_h1_v2 ../../paper/figures/fig3_examples.pdf
 ```
 
 Fig. 3 overlays are recovered from the stored E5 PNG renderings because raw member
@@ -39,9 +39,9 @@ files there would give the same overlays at native resolution.
 
 ## Status
 
-The 28 November 2026 revision (title, text, figures, acknowledgment) yields six
+The 29 November 2026 revision (title, text, figures, acknowledgment) yields six
 pages: technical content ends on page 5; conclusion, acknowledgment and references
 fill half of page 6. The External Validation (E6) placeholder section was removed
 from the text. Author metadata and final author approval remain outstanding. No
-submission or publication has been performed. The pre-revision manuscript, tables
-and figures are kept in `outputs/paper_figures_v1/previous_paper_version/`.
+submission or publication has been performed. Earlier manuscript versions remain
+available in Git history.

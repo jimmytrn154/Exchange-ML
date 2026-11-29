@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Structural-failure ranking by all 12 prediction-only scores (AURC, lower is better). M+S: merge-plus-split risk per reference fragment; $1-F_1$: detection error under the original best-IoU assignment (multiple references per prediction allowed). Dev.: 80 bones from 40 development CTs; Held-out: 200 bones from 100 separate CTs. Random: expected AURC of a random ranking. Best value per column in bold.}
+\caption{Structural-failure ranking by all 12 prediction-only scores (AURC, lower is better). M+S: merge-plus-split risk per reference fragment; $1-F_1$: detection error under the original best-IoU assignment (multiple references per prediction allowed). Dev.: 80 bones from 40 development CTs; Held-out: 200 bones from 100 separate CTs. Random: expected AURC of a random ranking. Best of the 12 scores per column in bold; the fragment count, added after held-out evaluation, has no paired comparison in the pre-specified analysis.}
 \label{tab:main}
 \centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -30,6 +30,9 @@ Random ranking & 0.647 & 0.601 & 0.196 \\
 \quad Grouping $Q_{\rm joint}$ & 0.289 & 0.299 & 0.141 \\
 \quad Grouping $wQ_{\rm joint}$ & 0.289 & 0.298 & 0.142 \\
 \quad Grouping $wQ_{\rm vox}$ & \textbf{0.271} & \textbf{0.272} & 0.145 \\
+\midrule
+\multicolumn{4}{l}{\textit{Post hoc reference (not one of the 12 scores)}} \\
+\quad Mean predicted fragment count & 0.263 & 0.256 & 0.144 \\
 \bottomrule
 \end{tabular}
 \end{table}

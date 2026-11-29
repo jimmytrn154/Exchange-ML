@@ -30,6 +30,9 @@ dataset/
 /outputs/**/*.tif
 /outputs/**/*.tiff
 
+# Reproducible smoke runs are local checks, not research evidence.
+/outputs/smoke_*/
+
 # Model checkpoints / large ML artifacts
 *.pt
 *.pth
@@ -88,3 +91,6 @@ lightning_logs/
 /paper/*.blg
 /paper/*.out
 /paper/*.synctex.gz
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/figures/*.png
