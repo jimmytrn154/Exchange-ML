@@ -1,23 +1,22 @@
 \begin{table}[t]
-\caption{Dependence on the failure definition. Paired held-out AURC differences against grouping only ($wQ_{\rm vox}$), score minus $wQ_{\rm vox}$, so positive values favor grouping (100 CTs, 200 bones; marginal 95\% paired case-bootstrap CIs below each value). $\bar r$: mean risk. $\tau$: minimum overlap, as a fraction of the larger object's volume, for a merge or split to count. One-to-one matching uses IoU\,$\geq0.1$.}
+\caption{Held-out AURC difference (column score minus $wQ_{\rm vox}$) with paired 95\% CIs. Positive values favor grouping. $\bar r$ denotes mean risk. The first three rows use merge/split risk with the primary rule or minimum overlap $\tau$. Entropy is the voxel mean.}
 \label{tab:sensitivity}
 \centering\footnotesize
 \setlength{\tabcolsep}{1.5pt}
-\newcommand{\ci}[1]{{\scriptsize[#1]}}
-\begin{tabular}{lccc}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-Definition ($\bar r$) & $D_{\rm joint}$ & Coverage $A$ & Entropy \\
+Risk ($\bar r$) & $D_{\rm joint}$ & Coverage $A$ & Entropy \\
 \midrule
-M+S, any overlap (0.604) & $+0.059$ & $+0.222$ & $+0.364$ \\
- & \ci{$+0.039,+0.080$} & \ci{$+0.177,+0.271$} & \ci{$+0.299,+0.432$} \\
-M+S, $\tau\geq1\%$ (0.232) & $+0.003$ & $+0.073$ & $+0.112$ \\
- & \ci{$-0.008,+0.014$} & \ci{$+0.038,+0.110$} & \ci{$+0.065,+0.165$} \\
-M+S, $\tau\geq10\%$ (0.063) & $-0.001$ & $+0.009$ & $+0.006$ \\
- & \ci{$-0.006,+0.004$} & \ci{$-0.003,+0.019$} & \ci{$-0.004,+0.016$} \\
+Primary (0.604) & $+0.059$ & $+0.222$ & $+0.364$ \\
+ & $[0.039,0.080]$ & $[0.177,0.271]$ & $[0.299,0.431]$ \\[2pt]
+$\tau=1\%$ (0.232) & $+0.003$ & $+0.072$ & $+0.112$ \\
+ & $[-0.008,0.014]$ & $[0.038,0.110]$ & $[0.065,0.165]$ \\[2pt]
+$\tau=10\%$ (0.063) & $-0.001$ & $+0.009$ & $+0.006$ \\
+ & $[-0.005,0.003]$ & $[-0.003,0.019]$ & $[-0.004,0.016]$ \\[2pt]
 One-to-one $1-F_1$ & $-0.002$ & $+0.017$ & $+0.033$ \\
- & \ci{$-0.027,+0.028$} & \ci{$-0.015,+0.049$} & \ci{$-0.005,+0.069$} \\
+ & $[-0.027,0.028]$ & $[-0.015,0.049]$ & $[-0.005,0.069]$ \\[2pt]
 Missing volume & $+0.008$ & $+0.004$ & $+0.004$ \\
- & \ci{$-0.014,+0.036$} & \ci{$-0.020,+0.033$} & \ci{$-0.019,+0.033$} \\
+ & $[-0.014,0.036]$ & $[-0.020,0.033]$ & $[-0.019,0.033]$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

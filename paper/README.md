@@ -1,12 +1,12 @@
 # Manuscript
 
-Read `manuscript.pdf`; edit `manuscript.tex` and `references.bib`.
+Read [the current PDF](manuscript.pdf) and [revision tracker](revision_tracker.md). Edit `manuscript.tex`, `references.bib` and the table sources.
 
 This directory contains the manuscript, its IEEE class, two LaTeX tables,
 the three figure PDFs used in the text, and the build command:
 
 ```bash
-cd /mnt/sdb/shared/dang.cpm/Exchange-ML
+# From the repository root
 bash paper/build.sh
 ```
 
@@ -14,6 +14,19 @@ The build uses Tectonic's local cache and writes temporary files to `paper/build
 `pdflatex` + `bibtex` (e.g. TinyTeX) compile the same sources. The build does not
 regenerate figures or tables or run experiments. To select a compiler, set
 `TECTONIC` to its executable path.
+
+The build uses a populated Tectonic cache. For a first build with a new cache, run
+`(cd paper && tectonic -o build manuscript.tex)` after creating `paper/build/`.
+The figure and table checks below use Python with NumPy >= 2.0. To draw Figs. 2
+and 3, also install Matplotlib and Pillow.
+
+```bash
+python scripts/paper_figures/check_tables.py
+python scripts/paper_figures/aurc_check.py outputs/stage3_h1_v2
+```
+
+The first command checks the two tables against saved scores, risks and paired
+intervals. The second prints the areas of the 12 ranking curves.
 
 ## Figures
 
@@ -23,25 +36,26 @@ Figures are regenerated from saved artifacts with the scripts in
 | Figure | Script | Inputs |
 |---|---|---|
 | `fig1_concept.pdf` | `fig1_concept.py` | `outputs/paper_figures_v1/039_1.npz` (PENGWIN case 039 sacrum, written by `extract_concept_case.py`; reference labels only) |
-| `fig2_evidence.pdf` | `fig2_evidence.py` | `outputs/stage3_h1_v2/` (E1–E3 CSVs; curves recomputed with `aurc_check.py`, which reproduces all Table I AURCs) |
+| `fig2_evidence.pdf` | `fig2_evidence.py` | `outputs/stage3_h1_v2/` (development and held-out CSVs, curves recomputed with `aurc_check.py`) |
 | `fig3_examples.pdf` | `fig3_examples.py` | E5 qualitative renderings and `heldout/scores.csv`; overlays recovered by `qualitative_masks.py` |
 
 ```bash
 cd scripts/paper_figures
-python fig1_concept.py ../../outputs/paper_figures_v1/039_1.npz ../../paper/figures/fig1_concept.pdf
+# Optional, only where the source volume exists.
+# python fig1_concept.py ../../outputs/paper_figures_v1/039_1.npz ../../paper/figures/fig1_concept.pdf
 python fig2_evidence.py ../../outputs/stage3_h1_v2 ../../paper/figures/fig2_evidence.pdf
 python fig3_examples.py ../../outputs/stage3_h1_v2 ../../paper/figures/fig3_examples.pdf
 ```
 
-Fig. 3 overlays are recovered from the stored E5 PNG renderings because raw member
-predictions live on the compute server; regenerating them from the raw prediction
-files there would give the same overlays at native resolution.
+Fig. 1 is unchanged. Its input volume is absent from this checkout. Fig. 2 uses
+all 200 held-out bones. Fig. 3 reuses the original selected slices and recovers
+overlays from E5 PNGs. The dashed contour is the recovered reference outline.
+Native-resolution masks require access to the original predictions.
 
 ## Status
 
-The 29 November 2026 revision (title, text, figures, acknowledgment) yields six
-pages: technical content ends on page 5; conclusion, acknowledgment and references
-fill half of page 6. The External Validation (E6) placeholder section was removed
-from the text. Author metadata and final author approval remain outstanding. No
-submission or publication has been performed. Earlier manuscript versions remain
-available in Git history.
+The 14 December 2026 build has four technical pages and a fifth page for
+acknowledgment and 20 references. It includes the RibFrac results. Author metadata,
+confirmation of AI use and authorship, reciprocal reviewer designation or exemption,
+and final author review remain pending. Recheck the page break after adding authors.
+No submission or publication has been performed.

@@ -1,12 +1,12 @@
 # Kế hoạch hiện hành
 
-Cập nhật **28/11/2026**. [progress.md](progress.md) là nguồn tổng hợp kết quả; [exps.md](exps.md) giữ protocol và lệnh chạy. Các roadmap cũ đã được thay bằng kế hoạch này; kết quả và protocol của experiments đã hoàn tất vẫn giữ nguyên.
+Cập nhật **14/12/2026**. [progress.md](progress.md) là nguồn tổng hợp kết quả; [exps.md](exps.md) giữ protocol và lệnh chạy. Các roadmap cũ đã được thay bằng kế hoạch này; kết quả và protocol của experiments đã hoàn tất vẫn giữ nguyên.
 
 ## Câu hỏi và phạm vi
 
 Khi ensemble phân đoạn CT gãy xương 3D bất đồng, phần **presence** (foreground có xuất hiện không) và **partition** (foreground chung được chia thành instance thế nào) liên quan ra sao tới merge/split, bỏ sót và các lỗi thể tích? Chuẩn hóa và cách đánh giá thay đổi kết luận thế nào?
 
-Working title: *Presence or partition? Decomposing ensemble disagreement for structural-failure detection in 3D fracture CT segmentation.* Mục tiêu submission là **EMBC 2027 full contributed paper**; xác minh lại deadline, format và chính sách submission từ nguồn chính thức trước khi nộp.
+Tên bài hiện tại là *Coverage or Grouping? Decomposing Ensemble Disagreement to Detect Structural Failures in 3D Fracture Segmentation*. Mục tiêu submission là **EMBC 2027 full contributed paper**; xác minh lại deadline, format và chính sách submission từ nguồn chính thức trước khi nộp.
 
 Phạm vi gồm E1–E5 trên PENGWIN, E6 RibFrac theo protocol riêng đã triển khai, và development v3/v4 được ghi rõ là hậu E3. Active learning, hidden PENGWIN test set, fracture-type classification và clinical intervention trial không thuộc paper hiện tại.
 
@@ -25,12 +25,9 @@ V3/v4 chưa cải thiện đáng tin cậy so với P1. Không hạ chất lư�
 ## Việc tiếp theo theo thứ tự
 
 1. **External E6 đã hoàn tất.** Inference 240/240, evaluation 80/80 và audit/cohort PASS; [bằng chứng đã lưu trong repo](../outputs/ribfrac_fast_v1/README.md). Không submit lại training/inference/evaluation.
-2. **Diễn giải E6 đã audit.** Dùng đủ 12 scores, paired CIs, negative-case denominators và reconstruction limitations từ bảng complete. Giữ kết quả hỗn hợp, không gộp AURC hai datasets thành một benchmark.
-3. **Chốt scientific framing.** Đối chiếu E6 với kết quả E1–E5; giữ primary E3 và giới hạn partition-only. Tác giả đã đồng ý triển khai count ablation và evaluator sensitivity sau rà soát; chạy ở roots riêng theo `exps.md`. Phương pháp hoặc training revision rộng hơn vẫn cần protocol/controls riêng.
-4. **Chốt manuscript hiện có.** Bản thảo tiếng Anh/PDF 5 trang đã có trong `paper/`; bổ sung E6 chỉ sau audit, điền author metadata và xác nhận DOI PENGWIN. Giữ mixed/negative findings, backend provenance, mixed-batch E6 amendment và chronology limits. Support files đã gỡ khỏi `paper/` có bản sao ngoài repo theo `paper/README.md`.
-5. **Kiểm tra trước submission.** Xác minh venue/format/nguồn tham khảo, claim–evidence, data/model provenance, disclosure, integrity và review; tác giả duyệt bản cuối trước nộp.
-
-Không đặt lịch hoàn thành E6 từ GPU probe. ETA phải dựa trên nhiều epochs thật và lịch chạy member03; inference/evaluation có thể thêm thời gian.
+2. **Chốt bản thảo.** [PDF 4+1 trang](../paper/manuscript.pdf) đã có RibFrac, 20 references và DOI PENGWIN đã đối chiếu. Kết quả E6 được diễn giải riêng. E3 vẫn là phân tích chính. Fig. 1 đang chờ input `039_1.npz`.
+3. **Tác giả rà soát.** Xác nhận phạm vi dùng AI, thông tin tác giả, reviewer hoặc diện miễn và các yêu cầu nộp bài trong [revision tracker](../paper/revision_tracker.md).
+4. **Kiểm tra trước khi nộp.** Build lại khi thay đổi khối tác giả, kiểm tra 4+1, tài liệu tham khảo, số liệu, hình và duyệt nội dung cuối cùng.
 
 ## Quy tắc thực thi và bảo toàn nghiên cứu
 
@@ -66,8 +63,8 @@ Nguồn: [rà soát và số liệu chẩn đoán](progress.md#rà-soát-toàn-d
 
 1. Đọc ít nhất6bàiEMBC được xuất bản, fulltext và evidence matrix trước đây ở `paper/review/` (đã gỡ khỏi paper ngày28/11; bản sao theo `paper/README.md`), suy luận bar có giới hạn accepted-only.
 2. Thực hiện thêm một policy structural/foreground fixed-rule sau failed fusions: `configs/triage_policy.json`, CPU Slurm command ở `exps.md`; full2987 đã complete và chưa xác nhận benefit, giữ ở development evidence, không đưa thành contribution.
-3. Viết complete English IEEE manuscript trong `paper/`, dùng completed PENGWIN evidence; kiểm tra integrity, simulated review/revision và local PDF. Không tự nộp/publish. E6 đã hoàn tất và audit; bản thảo hiện tại chưa được cập nhật các external results mới.
+3. Viết complete English IEEE manuscript trong `paper/`, dùng completed PENGWIN evidence; kiểm tra integrity, simulated review/revision và local PDF. Không tự nộp/publish. Bản 23/11 chưa có E6. Bản 14/12 đã có kết quả E6 sau audit.
 
 ## Sau lần refine manuscript/cleanup ngày23/11
 
-Contributions đã chốt theo completed evidence: phân rã coverage/grouping và kiểm tra normalization; benchmark12scores/100CT; sensitivity theo failure definition. Overview dùng CT/predictions thật và real risk curves, có provenance để tái tạo. E6 đã complete evaluation và hash/count audit; cập nhật external findings vào bản thảo là bước tiếp theo, giữ mọi kết quả bất lợi. Điền author/affiliation và xử lý các vấn đề còn lại từ review trước khi chốt bản nộp.
+Contributions đã chốt theo completed evidence: phân rã coverage/grouping và kiểm tra normalization; benchmark12scores/100CT; sensitivity theo failure definition. Overview dùng CT/predictions thật và real risk curves, có provenance để tái tạo. Đã đưa E6 vào bản thảo sau audit và giữ các kết quả bất lợi. Điền author/affiliation và xử lý các vấn đề còn lại từ review trước khi chốt bản nộp.

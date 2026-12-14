@@ -22,7 +22,7 @@ E1–E5 đã hoàn tất. FA-v2 đạt criterion pooled held-out so với presen
 | `outputs/partition_v{3,4}_development_v1/` | Development artifacts; không phải fresh confirmation |
 | `outputs/archive/` | Bằng chứng và tài liệu lịch sử |
 | `outputs/local_copy_v1/` | Source/destination copy manifests và SHA-256 |
-| `paper/` | Manuscript/PDF, tài liệu tham khảo, hai bảng, hai hình và `build.sh` |
+| `paper/` | Manuscript/PDF, tài liệu tham khảo, hai bảng, ba hình, [revision tracker](paper/revision_tracker.md) và `build.sh` |
 
 Dataset được nối qua `dataset -> ../dataset`; bulk E6 roots ở `/mnt/disk1/backup_user/dang.cpm/Exchange-ML-E6-fast-v1`. Giữ dữ liệu/checkpoints/manifests và không thay đổi code/config/root của campaign đang chạy.
 
