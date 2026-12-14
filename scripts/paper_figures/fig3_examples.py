@@ -17,7 +17,7 @@ from matplotlib.colors import to_rgb
 import style as S
 import qualitative_masks as Q
 
-S.apply()
+S.apply(font_size=8.1)
 root, out = sys.argv[1], sys.argv[2]
 fig_dir = f'{root}/e5_supplement_v1/figures'
 scores = list(csv.DictReader(open(f'{root}/heldout/scores.csv')))
@@ -37,7 +37,8 @@ ROWS = [
          label='Sacrum'),
 ]
 COLS = ['Reference', 'Member 1', 'Member 2', 'Member 3']
-CLASS_COLOR = {1: S.FRAG[0], 2: S.FRAG[1], 3: S.FRAG[2]}
+# Display labels are independent of the score palette.
+CLASS_COLOR = {1: '#E0649B', 2: '#B6F7DC', 3: '#FAF1BD'}
 
 data = []
 for r in ROWS:
@@ -47,15 +48,15 @@ for r in ROWS:
     data.append((ct, maps))
 
 W = S.COLWIDTH
-left, gap, right = 0.17, 0.035, 0.01
+left, gap, right = 0.17, 0.029, 0.01
 pw = (W - left - right - 3 * gap) / 4
 heights = [pw * d[0].shape[0] / d[0].shape[1] for d in data]
-txt_h, title_h = 0.30, 0.16
-Hfig = title_h + sum(heights) + 2 * txt_h - 0.08
+txt_h, title_h = 0.19, 0.18
+Hfig = title_h + sum(heights) + 2 * txt_h
 fig = plt.figure(figsize=(W, Hfig))
 
 
-def render(ax, ct, lab):
+def render(ax, ct, lab, reference):
     rgb = np.repeat(ct[..., None], 3, 2)
     for k, c in CLASS_COLOR.items():
         m = lab == k
@@ -65,29 +66,33 @@ def render(ax, ct, lab):
         if (lab == k).any():
             ax.contour((lab == k).astype(float), levels=[0.5], colors='white',
                        linewidths=0.4)
-    ax.set_xticks([]); ax.set_yticks([])
+    if reference is not None:
+        # Outline the same reference on all three sacrum predictions.
+        ax.contour((reference > 0).astype(float), levels=[0.5], colors='#FFEF69',
+                   linewidths=0.75, linestyles=[(0, (2.5, 1.8))])
+    ax.set_xticks([])
+    ax.set_yticks([])
     for s in ax.spines.values():
         s.set_visible(False)
 
 y = Hfig - title_h
 for i, (r, (ct, maps), h) in enumerate(zip(ROWS, data, heights)):
     y -= h
-    for j, lab in enumerate(maps[:1] + maps[1:]):
+    for j, lab in enumerate(maps):
         ax = fig.add_axes([(left + j * (pw + gap)) / W, y / Hfig, pw / W, h / Hfig])
-        render(ax, ct, lab)
+        render(ax, ct, lab, maps[0] if i == 1 and j > 0 else None)
         if i == 0:
-            ax.set_title(COLS[j], fontsize=7.3, pad=2.5)
-    fig.text(0.05 / W, (y + h / 2) / Hfig, f'$\\bf{{{"ab"[i]}}}$  {r["label"]}',
-             rotation=90, ha='center', va='center', fontsize=7.5)
+            ax.set_title(COLS[j], pad=2.5)
+    fig.text(0.075 / W, (y + h / 2) / Hfig, f'$\\bf{{{"ab"[i]}}}$  {r["label"]}',
+             rotation=90, ha='center', va='center')
     ra = rank(r['case'], r['bone'], 'presence')
     rq = rank(r['case'], r['bone'], 'partition_v2')
     re = rank(r['case'], r['bone'], 'mean_entropy')
-    fmt = lambda t: 'tied lowest' if t[2] == 0 else f'rank {t[0]}'
-    line = (f'$A={ra[2]:.3f}$ ({fmt(ra)}/{ra[1]})    '
-            f'$wQ_{{\\rm joint}}={rq[2]:.3f}$ ({fmt(rq)})    '
-            f'entropy {fmt(re)}')
-    fig.text((left + (W - left - right) / 2) / W, (y - 0.035) / Hfig, line,
-             ha='center', va='top', fontsize=6.6, color=S.INK)
+    grouping_rank = 'tied last' if rq[2] == 0 else str(rq[0])
+    line = (f'Ranks:   $A$  {ra[0]}       '
+            f'$wQ_{{\\rm joint}}$  {grouping_rank}       '
+            f'Entropy  {re[0]}')
+    fig.text(0.52, (y - 0.027) / Hfig, line, ha='center', va='top', color=S.INK)
     print(r['case'], r['bone'], 'A', ra, 'wQj', rq, 'entropy', re)
     y -= txt_h
 

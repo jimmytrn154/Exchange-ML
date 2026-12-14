@@ -20,17 +20,17 @@ GRID = '#E6E6E6'
 FRAG = ['#56B4E9', '#B39DDB', '#F28CB1', '#7FD1AE']
 
 
-def apply():
+def apply(*, font_size=None):
     mpl.rcParams.update({
         'font.family': 'serif',
         'font.serif': ['Times New Roman', 'Times', 'STIXGeneral'],
         'mathtext.fontset': 'stix',
-        'font.size': 7.5,
-        'axes.titlesize': 8,
-        'axes.labelsize': 7.5,
-        'xtick.labelsize': 7,
-        'ytick.labelsize': 7,
-        'legend.fontsize': 6.8,
+        'font.size': font_size or 7.5,
+        'axes.titlesize': font_size or 8,
+        'axes.labelsize': font_size or 7.5,
+        'xtick.labelsize': font_size or 7,
+        'ytick.labelsize': font_size or 7,
+        'legend.fontsize': font_size or 6.8,
         'axes.linewidth': 0.6,
         'axes.edgecolor': INK,
         'axes.labelcolor': INK,

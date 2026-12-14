@@ -1,6 +1,6 @@
 # Tiến độ và kết quả
 
-Cập nhật ngày **28/11/2026** từ artifacts và Slurm. Đây là báo cáo tổng hợp duy nhất cho các stage đã hoàn tất; protocol ở [exps.md](exps.md), công việc còn lại ở [plan.md](plan.md).
+Cập nhật bản thảo ngày **14/12/2026**. Kết quả thực nghiệm cập nhật ngày 28/11/2026 từ artifacts và Slurm. Đây là báo cáo tổng hợp duy nhất cho các stage đã hoàn tất; protocol ở [exps.md](exps.md), công việc còn lại ở [plan.md](plan.md).
 
 ## Trạng thái tổng thể
 
@@ -15,7 +15,7 @@ Cập nhật ngày **28/11/2026** từ artifacts và Slurm. Đây là báo cáo 
 | Partition v3 | Hoàn tất development: 40 CT / 80 bones | Ridge fusion kém P1; G đơn lẻ gần ngang P1 |
 | Partition v4 | Hoàn tất development: 40 CT / 80 bones | P1+G chưa cải thiện có ý nghĩa; không phải fresh confirmation |
 | E6 RibFrac fast | Hoàn tất và audit PASS | 3 members × 80 CT; 60 positive / 20 negative; [kết quả và CIs](../outputs/ribfrac_fast_v1/README.md) |
-| Manuscript | Có bản thảo/PDF 5 trang | Số liệu 58/58 PASS; còn author metadata, DOI PENGWIN và final author approval |
+| Manuscript | [PDF 4+1 trang](../paper/manuscript.pdf), 20 references, đã có RibFrac | [Kiểm tra ngày 14/12](../paper/revision_tracker.md). Còn Fig. 1, thông tin tác giả, xác nhận AI, reviewer và duyệt cuối |
 
 ## Stage 0–3 và H1 lịch sử
 
@@ -255,6 +255,8 @@ Snapshot đọc log lúc khoảng **19:31 ngày 22/11/2026, giờ Việt Nam**: 
 Batch revision giữ gần 500 train patches/epoch: batch6 dùng 83 train/17 validation iterations (498/102 patches), batch5 dùng 100/20 (500/100). Giữ 1.000 epochs, LR schedule theo epoch và final-checkpoint policy. Cùng patch exposure không đồng nghĩa cùng optimizer trajectory; members warmstart có prefix batch2 phải được ghi trong Methods. Mỗi GPU task dùng một GPU Slurm cấp, tối đa hai tasks đồng thời.
 
 ## Manuscript và đánh giá khả năng nộp
+
+**14/12/2026.** Bản EMBC giữ tiêu chí chính, các kết quả âm tính và giới hạn của RibFrac. Fig. 2 và Fig. 3 đã dựng lại từ dữ liệu lưu sẵn. Fig. 1 giữ nguyên. Đã kiểm tra 42 giá trị Table I và 48 giá trị Table II bằng [script kiểm tra bảng](../scripts/paper_figures/check_tables.py). Audit 58/58 ngày 23/11 thuộc bản cũ. Các thay đổi không ảnh hưởng protocol hoặc kết quả thí nghiệm.
 
 Bằng chứng hiện tại hỗ trợ một nghiên cứu phân rã và đánh giá failure detection, chưa hỗ trợ tuyên bố phương pháp vượt mọi baseline, giảm chi phí review lâm sàng hoặc transfer thành công. Rà soát EMBC và bản nháp Results/Discussion được giữ trong archive làm nguồn cho bước viết tiếp; nhận định đó không phải acceptance guarantee. Quy định/deadline venue cần kiểm tra lại trước submission.
 
