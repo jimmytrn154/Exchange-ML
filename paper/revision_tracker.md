@@ -4,7 +4,7 @@ File này ghi các kế hoạch chỉnh sửa `manuscript.tex` đang được th
 
 **Trạng thái:** `Mở` (đã phát hiện, chưa quyết) · `Đã quyết` (đã chọn cách làm, chưa sửa) · `Đang làm` · `Xong` · `Bỏ` (ghi lý do).
 
-Cập nhật lần cuối ngày **14/12/2026**. Xem [bản PDF hiện tại](manuscript.pdf) và [kết quả kiểm tra](#kiểm-tra-ngày-14122026).
+Cập nhật lần cuối ngày **24/12/2026**. Xem [bản PDF hiện tại](manuscript.pdf), [danh sách tác giả](#authors) và [ba phương án Fig. 2a](#fig2a-options).
 
 ## Mốc thời gian
 
@@ -18,7 +18,7 @@ Cập nhật lần cuối ngày **14/12/2026**. Xem [bản PDF hiện tại](man
 | T1 | Giới hạn 4+1 trang | Chặn nộp bài | Xong |
 | T2 | Tối đa 20 references | Chặn nộp bài | Xong |
 | T3 | Công bố việc dùng AI trong Acknowledgment | Chặn nộp bài | Đang làm (chờ tác giả xác nhận) |
-| T4 | Tên tác giả và đơn vị | Chặn nộp bài | Mở (chờ thông tin tác giả) |
+| T4 | Tên tác giả và đơn vị | Chặn nộp bài | Đang làm (đã điền 6 email, chờ xác nhận địa chỉ của tác giả 2–4) |
 | T5 | Template IEEE conference | — | Xong (không cần sửa) |
 | N1 | Câu "internal study protocol" | Nên sửa | Xong |
 | N2 | Ghi chú trong reference `abbc` | Nên sửa | Xong |
@@ -29,8 +29,47 @@ Cập nhật lần cuối ngày **14/12/2026**. Xem [bản PDF hiện tại](man
 | F0 | Cỡ chữ trong cả ba hình dưới 8 pt | Nên sửa | Đang làm (còn Fig. 1) |
 | F1 | Fig. 1: panel c lặp lại phương trình; bar nhỏ khó đọc | Nên sửa, gắn với T1 | Mở (hoãn theo yêu cầu) |
 | F2 | Fig. 2: bốn panel bị nén; panel a và d ít thông tin | Nên sửa, gắn với T1 | Xong |
+| F2a | [Ba phương án trình bày grouping share](#fig2a-options) | Tùy chọn | Mở (giữ hình hiện tại) |
 | F3 | Fig. 3: màu mảnh xương trùng màu score; omission khó thấy | Nên sửa | Xong |
 | F4 | Màu không nhất quán giữa các hình | Nên sửa | Xong |
+
+<a id="authors"></a>
+
+## T4. Danh sách tác giả ngày 24/12/2026
+
+Đơn vị chung của cả sáu tác giả là **VinUniversity, Hanoi, Vietnam**. [Khối tác giả trong LaTeX](manuscript.tex#L10) giữ nguyên thứ tự sáu tác giả. Tên hiển thị không dấu theo thứ tự tên gọi, tên đệm và họ, theo bảng nhóm đã chọn.
+
+| Thứ tự | Tên tiếng Việt | Tên trong bản thảo | Email trong bản thảo |
+|---|---|---|---|
+| 1 | Trần Anh Chương | Chuong Anh Tran | `24chuong.ta@vinuni.edu.vn` |
+| 2 | Cao Phạm Minh Đăng | Dang Minh Pham Cao (corresponding author) | `24dang.cpm@vinuni.edu.vn` |
+| 3 | Ngô Thanh An | An Thanh Ngo | `24an.nt@vinuni.edu.vn` |
+| 4 | Nguyễn Hoàng Nam | Nam Hoang Nguyen | `24nam.nh@vinuni.edu.vn` |
+| 5 | Phạm Huy Hiệu | Hieu Huy Pham | [hieu.ph@vinuni.edu.vn](https://vinuni.edu.vn/people/pham-huy-hieu-phd/) |
+| 6 | Lê Duy Dũng | Dung Duy Le | [dung.ld@vinuni.edu.vn](https://vinuni.edu.vn/people/le-duy-dung/) |
+
+Trang 1 hiển thị hai hàng căn giữa, mỗi hàng ba tên. Ký hiệu † chỉ đơn vị chung VinUniversity. Dấu * bên tên Dang Minh Pham Cao chỉ tác giả liên hệ. Cả sáu email dùng chung đuôi `@vinuni.edu.vn`. Địa chỉ đầu do tác giả cung cấp. Ba địa chỉ tiếp theo được suy ra theo mẫu và cần xác nhận trước khi nộp. Hai địa chỉ cuối đã được đối chiếu với hồ sơ giảng viên chính thức của VinUni ngày 24/12/2026 (xem liên kết trong bảng). Kiểm tra lại yêu cầu ẩn danh trên cổng nộp bài trước khi chọn bản PDF để nộp. A3 theo dõi riêng người làm reciprocal reviewer.
+
+Đã chạy `bash paper/build.sh` với Tectonic và kiểm tra tên không dấu, thứ tự, sáu liên kết email cùng dòng đơn vị trên trang 1. PDF vẫn có 4 trang nội dung và trang 5 dành cho Acknowledgment cùng 20 tài liệu tham khảo.
+
+<a id="fig2a-options"></a>
+
+## F2a. Các phương án trình bày grouping share
+
+**Chưa chọn phương án thay thế.** [Xem ba bản thử cạnh Fig. 2b](fig2a_options.pdf). [Hình trong bản thảo](figures/fig2_evidence.pdf) vẫn dùng các điểm ghép cặp và đường nối. Cả ba bản thử dùng cùng 80 xương ở tập development và giữ nguyên Fig. 2b.
+
+| Phương án | Thông tin nổi bật | Điểm cần cân nhắc |
+|---|---|---|
+| A. Box plot (biểu đồ hộp) | So sánh trung vị 7,0% và 58,9% cùng khoảng tứ phân vị trong một cột hẹp. | Không cho thấy từng cặp đo trên cùng một xương. |
+| B. Paired scatter (biểu đồ phân tán theo cặp) | Trục ngang là tỷ trọng trong $D_{\rm vox}$, trục dọc là tỷ trọng trong $D_{\rm joint}$. Có 53 điểm phía trên đường chéo ($y>x$), 27 xương trùng ở gốc tọa độ và không có xương nào giảm. | Ghi rõ số quan sát ở gốc và ý nghĩa đường $y=x$. Giữ hai trung vị trong Results. |
+| C. Quantile curves (đường phân vị) | So sánh hai phân phối trên cùng thang phân vị. Có thể gắn nhãn 7,0% và 58,9% tại phân vị 50. | Mỗi đường sắp xếp độc lập. Hai điểm cùng phân vị có thể thuộc hai xương khác nhau. |
+
+Ưu tiên B nếu cần nhấn mạnh thay đổi trên từng xương, C nếu cần so sánh toàn bộ phân phối và A nếu muốn người đọc thấy ngay hai trung vị. Khi chọn phương án, cập nhật script và caption, kiểm tra lại số liệu, Fig. 2b và bố cục 4+1.
+
+## Kiểm tra Fig. 2a ngày 24/12/2026
+
+- **F2.** Đã dàn các điểm theo chiều ngang, đặt nhãn trung vị dưới tên mỗi cách chuẩn hóa và chú thích hai vòng tròn rỗng tại 0%. Có 27/80 xương cùng bằng 0. Trung vị trên đủ 80 xương vẫn là 7,0% và 58,9%.
+- Đã so sánh ảnh render của Fig. 2b và phần chú giải với bản ở commit `8acf2c2`, khớp từng pixel. Đã chạy `check_tables.py` và `bash paper/build.sh`, kiểm tra PDF 4+1 trang US Letter và 20 references. Chỉnh sửa ngày 24/12 chưa commit.
 
 ## Kiểm tra ngày 14/12/2026
 
@@ -187,3 +226,10 @@ Rà soát ngày 12/12/2026. Dùng checklist "VLM figure verification" của plug
 | 14/12/2026 | T1, T2 | Giữ RibFrac ở dạng ngắn, rút Related Work và các phân tích phụ. Giữ toàn bộ 12 scores và count hậu nghiệm. | Bản chỉnh sửa của Codex |
 | 14/12/2026 | F1 | Hoãn dựng lại Fig. 1 | Tác giả |
 | 14/12/2026 | F2, F3, F4 | Fig. 2 theo phương án (i), Fig. 3 giữ hai ví dụ đã chọn | Bản chỉnh sửa của Codex |
+| 24/12/2026 | F2 | Làm rõ phân bố và trung vị trong Fig. 2a. Giữ nguyên Fig. 2b. | Bản chỉnh sửa của Codex |
+| 24/12/2026 | F2a | Ghi lại ba phương án A, B, C để cân nhắc. Giữ nguyên hình trong bản thảo. | Theo yêu cầu của tác giả |
+| 24/12/2026 | T4 | Đã điền sáu tên và đơn vị VinUniversity. Cao Phạm Minh Đăng là tác giả liên hệ, giữ vị trí thứ hai. | Theo xác nhận của tác giả |
+| 24/12/2026 | T4 | Đã nhóm email của bốn tác giả đầu theo tên miền và đánh dấu địa chỉ tác giả liên hệ. | Theo mẫu do tác giả cung cấp |
+| 24/12/2026 | T4 | Bổ sung email Phạm Huy Hiệu và Lê Duy Dũng từ hồ sơ VinUni. Đã kiểm tra sáu liên kết email và bố cục PDF 4+1 trang. | Theo yêu cầu của tác giả |
+| 24/12/2026 | T4 | Chuyển tên hiển thị sang dạng Chuong Tran Anh, Dang Cao Pham Minh và tương tự cho bốn tác giả còn lại. Giữ tên tiếng Việt để đối chiếu. | Theo mẫu của tác giả |
+| 24/12/2026 | T4 | Đổi sáu tên hiển thị theo mẫu Chuong Anh Tran và Dang Minh Pham Cao. Giữ nguyên thứ tự tác giả và email. | Theo lựa chọn của tác giả |

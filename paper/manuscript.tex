@@ -7,7 +7,23 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \title{Coverage or Grouping? Decomposing Ensemble Disagreement to Detect Structural Failures in 3D Fracture Segmentation}
-\author{\IEEEauthorblockN{Anonymous authors}}
+\author{
+  \IEEEauthorblockN{%
+    Chuong Anh Tran\IEEEauthorrefmark{2},
+    Dang Minh Pham Cao\IEEEauthorrefmark{2}\IEEEauthorrefmark{1},
+    An Thanh Ngo\IEEEauthorrefmark{2},\\[0.4ex]
+    Nam Hoang Nguyen\IEEEauthorrefmark{2},
+    Hieu Huy Pham\IEEEauthorrefmark{2}, and Dung Duy Le\IEEEauthorrefmark{2}\\[1.2ex]}
+  \IEEEauthorblockA{%
+    \IEEEauthorrefmark{2}VinUniversity, Hanoi, Vietnam\qquad
+    \IEEEauthorrefmark{1}Corresponding author\\[0.4ex]
+    \texttt{\{\href{mailto:24chuong.ta@vinuni.edu.vn}{24chuong.ta},%
+      \href{mailto:24dang.cpm@vinuni.edu.vn}{24dang.cpm}\IEEEauthorrefmark{1},%
+      \href{mailto:24an.nt@vinuni.edu.vn}{24an.nt},%
+      \href{mailto:24nam.nh@vinuni.edu.vn}{24nam.nh},%
+      \href{mailto:hieu.ph@vinuni.edu.vn}{hieu.ph},%
+      \href{mailto:dung.ld@vinuni.edu.vn}{dung.ld}\}@vinuni.edu.vn}}
+}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -78,7 +94,7 @@ We applied the same 12 scores to RibFrac~\cite{jin2020} with 26-connected lesion
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig2_evidence.pdf}
-\caption{(a)~Grouping share $wQ/D$ on 80 development bones. Lines pair the same bone and bars mark medians. (b)~Mean risk among the lowest-scoring fraction of 200 held-out bones. Legend values give AURC. Entropy denotes mean entropy.}
+\caption{(a)~Grouping share $wQ/D$ on 80 development bones. Lines connect measurements for the same bone. Open circles represent the 27 bones with zero share under both normalizations. Black bars and percentages show medians. (b)~Mean risk among the lowest-scoring fraction of 200 held-out bones. Legend values give AURC. Entropy denotes mean entropy.}
 \label{fig:evidence}
 \end{figure}
 

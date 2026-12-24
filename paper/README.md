@@ -11,7 +11,7 @@ bash paper/build.sh
 ```
 
 The build uses Tectonic's local cache and writes temporary files to `paper/build/`.
-`pdflatex` + `bibtex` (e.g. TinyTeX) compile the same sources. The build does not
+The build does not
 regenerate figures or tables or run experiments. To select a compiler, set
 `TECTONIC` to its executable path.
 
@@ -54,8 +54,11 @@ Native-resolution masks require access to the original predictions.
 
 ## Status
 
-The 14 December 2026 build has four technical pages and a fifth page for
-acknowledgment and 20 references. It includes the RibFrac results. Author metadata,
-confirmation of AI use and authorship, reciprocal reviewer designation or exemption,
-and final author review remain pending. Recheck the page break after adding authors.
-No submission or publication has been performed.
+The 24 December 2026 build lists six VinUniversity authors on page 1 and
+retains four technical pages plus acknowledgment and 20 references on page 5.
+The [three Fig. 2a alternatives](fig2a_options.pdf) are for discussion.
+The manuscript retains the paired plot. Dang Minh Pham Cao is the corresponding
+author. All six authors share an email line. Confirm the addresses
+inferred for authors 2–4 before submission. Confirmation of AI use and authorship,
+reciprocal reviewer designation or exemption, and final author review remain
+pending. No submission or publication has been performed.
