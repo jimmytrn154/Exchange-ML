@@ -1,6 +1,6 @@
 # Kế hoạch hiện hành
 
-Cập nhật **14/12/2026**. [progress.md](progress.md) là nguồn tổng hợp kết quả; [exps.md](exps.md) giữ protocol và lệnh chạy. Các roadmap cũ đã được thay bằng kế hoạch này; kết quả và protocol của experiments đã hoàn tất vẫn giữ nguyên.
+Cập nhật **31/12/2026**. [progress.md](progress.md) là nguồn tổng hợp kết quả; [exps.md](exps.md) giữ protocol và lệnh chạy. Các roadmap cũ đã được thay bằng kế hoạch này; kết quả và protocol của experiments đã hoàn tất vẫn giữ nguyên.
 
 ## Câu hỏi và phạm vi
 
@@ -25,7 +25,7 @@ V3/v4 chưa cải thiện đáng tin cậy so với P1. Không hạ chất lư�
 ## Việc tiếp theo theo thứ tự
 
 1. **External E6 đã hoàn tất.** Inference 240/240, evaluation 80/80 và audit/cohort PASS; [bằng chứng đã lưu trong repo](../outputs/ribfrac_fast_v1/README.md). Không submit lại training/inference/evaluation.
-2. **Chốt bản thảo.** [PDF 4+1 trang](../paper/manuscript.pdf) đã có RibFrac, 20 references và DOI PENGWIN đã đối chiếu. Kết quả E6 được diễn giải riêng. E3 vẫn là phân tích chính. Fig. 1 đang chờ input `039_1.npz`.
+2. **Chốt bản thảo.** [PDF 4+1 trang](../paper/manuscript.pdf) đã có RibFrac, 20 references và DOI PENGWIN đã đối chiếu. Kết quả E6 được diễn giải riêng. E3 vẫn là phân tích chính. Đã dựng lại Fig. 1 từ ca 039 và đối chiếu đủ 12 giá trị với bản cũ.
 3. **Tác giả rà soát.** Xác nhận phạm vi dùng AI, thông tin tác giả, reviewer hoặc diện miễn và các yêu cầu nộp bài trong [revision tracker](../paper/revision_tracker.md).
 4. **Kiểm tra trước khi nộp.** Build lại khi thay đổi khối tác giả, kiểm tra 4+1, tài liệu tham khảo, số liệu, hình và duyệt nội dung cuối cùng.
 

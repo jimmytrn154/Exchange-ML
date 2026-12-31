@@ -1,6 +1,6 @@
 # Tiến độ và kết quả
 
-Cập nhật bản thảo ngày **14/12/2026**. Kết quả thực nghiệm cập nhật ngày 28/11/2026 từ artifacts và Slurm. Đây là báo cáo tổng hợp duy nhất cho các stage đã hoàn tất; protocol ở [exps.md](exps.md), công việc còn lại ở [plan.md](plan.md).
+Cập nhật bản thảo ngày **31/12/2026**. Kết quả thực nghiệm cập nhật ngày 28/11/2026 từ artifacts và Slurm. Đây là báo cáo tổng hợp duy nhất cho các stage đã hoàn tất; protocol ở [exps.md](exps.md), công việc còn lại ở [plan.md](plan.md).
 
 ## Trạng thái tổng thể
 
@@ -15,7 +15,7 @@ Cập nhật bản thảo ngày **14/12/2026**. Kết quả thực nghiệm cậ
 | Partition v3 | Hoàn tất development: 40 CT / 80 bones | Ridge fusion kém P1; G đơn lẻ gần ngang P1 |
 | Partition v4 | Hoàn tất development: 40 CT / 80 bones | P1+G chưa cải thiện có ý nghĩa; không phải fresh confirmation |
 | E6 RibFrac fast | Hoàn tất và audit PASS | 3 members × 80 CT; 60 positive / 20 negative; [kết quả và CIs](../outputs/ribfrac_fast_v1/README.md) |
-| Manuscript | [PDF 4+1 trang](../paper/manuscript.pdf), 20 references, đã có RibFrac | [Kiểm tra ngày 14/12](../paper/revision_tracker.md). Còn Fig. 1, thông tin tác giả, xác nhận AI, reviewer và duyệt cuối |
+| Manuscript | [PDF 4+1 trang](../paper/manuscript.pdf), 20 references, đã có RibFrac | [Kiểm tra ngày 31/12](../paper/revision_tracker.md). Fig. 1 đã dựng lại từ ca 039. Còn xác nhận email tác giả 2–4, phạm vi dùng AI, reviewer và duyệt cuối |
 
 ## Stage 0–3 và H1 lịch sử
 
