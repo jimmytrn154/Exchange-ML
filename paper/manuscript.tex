@@ -45,7 +45,7 @@ We separate the two sources of disagreement explicitly (Fig.~\ref{fig:concept}).
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_concept.pdf}
-\caption{(a)~Reference sacrum from a PENGWIN CT outside training and evaluation. (b)~Controlled changes on the same coronal slice. Scores use the whole 3D bone. Merging and splitting change only grouping, while removal and a boundary shift change only coverage. (c)~At inference, the two fragment maps come from ensemble members. The contingency table uses only their shared foreground.}
+\caption{(a)~Reference sacrum from a PENGWIN CT outside training and evaluation. (b)~Four controlled changes on the same coronal slice. Dashed outlines mark the original fragment in the merge and removal examples. The white rim shows voxels lost in the boundary shift. Each column compares the modified map with the reference over the whole 3D bone. Merging and splitting affect only grouping, while removal and erosion affect only coverage.}
 \label{fig:concept}
 \end{figure*}
 
@@ -60,7 +60,7 @@ For one whole 3D bone and two models $(i,j)$, let $F_i,F_j$ be their hard foregr
 \begin{equation}
 A=\frac{|F_i\,\triangle\,F_j|}{|U|},\qquad w=\frac{|C|}{|U|}=1-A ,
 \end{equation}
-where $\triangle$ denotes symmetric difference. Restricting the two fragment labelings to $C$ defines partitions $P,Q$ of the shared voxels. Their VI is $H(P\mid Q)+H(Q\mid P)$~\cite{meila2007}. Each conditional entropy measures the uncertainty that remains about one member's fragment label once the other's is known. Entropies use natural logarithms and the proportions of fragment-label pairs among shared voxels (Fig.~\ref{fig:concept}c), so VI is unchanged by any relabeling. A voxel predicted by only one member contributes to $A$ and is excluded from VI. A shift of a fracture line within $C$ can change VI even with identical foregrounds.
+where $\triangle$ denotes symmetric difference. Restricting the two fragment labelings to $C$ defines partitions $P,Q$ of the shared voxels. Their VI is $H(P\mid Q)+H(Q\mid P)$~\cite{meila2007}. Each conditional entropy measures the uncertainty that remains about one member's fragment label once the other's is known. Entropies use natural logarithms and the proportions of fragment-label pairs among shared voxels, so VI is unchanged by any relabeling. A voxel predicted by only one member contributes to $A$ and is excluded from VI. A shift of a fracture line within $C$ can change VI even with identical foregrounds.
 
 We compare two normalizations~\cite{vinh2010},
 \begin{equation}
@@ -152,7 +152,7 @@ Separating coverage from shared-foreground grouping helps identify different fra
 \section*{Acknowledgment}
 The VinUni-Illinois Smart Health Center (VISHC) at VinUniversity provided computing resources. The study used public anonymized data and recruited no patients.
 
-OpenAI Codex assisted with drafting and revising the abstract and Sections I--VI, shortening the text and captions, revising the plotting code for Figs.~\ref{fig:evidence} and~\ref{fig:examples}, and writing code to check Tables~\ref{tab:main} and~\ref{tab:sensitivity} against saved results. The authors take responsibility for the manuscript.
+OpenAI Codex assisted with drafting and revising the abstract and Sections I--VI, shortening the text and captions, revising the plotting code for Figs.~\ref{fig:concept}--\ref{fig:examples}, and writing code to check Tables~\ref{tab:main} and~\ref{tab:sensitivity} against saved results. The authors take responsibility for the manuscript.
 
 \IEEEtriggeratref{9}
 \bibliographystyle{IEEEtran}

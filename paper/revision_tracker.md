@@ -4,7 +4,7 @@ File này ghi các kế hoạch chỉnh sửa `manuscript.tex` đang được th
 
 **Trạng thái:** `Mở` (đã phát hiện, chưa quyết) · `Đã quyết` (đã chọn cách làm, chưa sửa) · `Đang làm` · `Xong` · `Bỏ` (ghi lý do).
 
-Cập nhật lần cuối ngày **24/12/2026**. Xem [bản PDF hiện tại](manuscript.pdf), [danh sách tác giả](#authors) và [ba phương án Fig. 2a](#fig2a-options).
+Cập nhật lần cuối ngày **31/12/2026**. Xem [bản PDF hiện tại](manuscript.pdf), [danh sách tác giả](#authors) và [ba phương án Fig. 2a](#fig2a-options).
 
 ## Mốc thời gian
 
@@ -26,12 +26,20 @@ Cập nhật lần cuối ngày **24/12/2026**. Xem [bản PDF hiện tại](man
 | A2 | Kiểm tra khổ giấy US letter khi build | Lưu ý | Xong |
 | A3 | Reciprocal reviewer | Thủ tục nộp bài | Mở (chờ chỉ định hoặc miễn) |
 | A4 | Tài liệu dự án còn ghi số trang cũ | Lưu ý | Xong |
-| F0 | Cỡ chữ trong cả ba hình dưới 8 pt | Nên sửa | Đang làm (còn Fig. 1) |
-| F1 | Fig. 1: panel c lặp lại phương trình; bar nhỏ khó đọc | Nên sửa, gắn với T1 | Mở (hoãn theo yêu cầu) |
+| F0 | Cỡ chữ trong cả ba hình dưới 8 pt | Nên sửa | Xong (nhãn chính từ 8 pt) |
+| F1 | Fig. 1: panel c lặp lại phương trình; bar nhỏ khó đọc | Nên sửa, gắn với T1 | Xong (bảng 3×4) |
 | F2 | Fig. 2: bốn panel bị nén; panel a và d ít thông tin | Nên sửa, gắn với T1 | Xong |
 | F2a | [Ba phương án trình bày grouping share](#fig2a-options) | Tùy chọn | Mở (giữ hình hiện tại) |
 | F3 | Fig. 3: màu mảnh xương trùng màu score; omission khó thấy | Nên sửa | Xong |
 | F4 | Màu không nhất quán giữa các hình | Nên sửa | Xong |
+
+## F0 và F1 ngày 31/12/2026
+
+Đã dựng lại [Fig. 1](figures/fig1_concept.pdf) từ đúng ca 039 của [PENGWIN 2026](https://zenodo.org/records/19732767). Chỉ tải hai tệp `image.mha` và `label.mha` của ca này trong gói part 1. Đã kiểm tra CRC của từng tệp và đối chiếu hình học, 14 nhãn cùng 675.328 voxel tiền cảnh với [hồ sơ Stage 0](../splits/pengwin_stage0_gt_audit.json). [Cách tái tạo NPZ và hình](README.md#figures) dùng dữ liệu ngoài Git.
+
+Giữ lát cắt coronal 43, thước 30 mm và bốn can thiệp. Bỏ sơ đồ công thức ở panel c và thay bốn biểu đồ nhỏ bằng bảng 3×4. Cả 12 giá trị tính trên toàn bộ xương cùng khớp số hiển thị trong PDF cũ. Nhãn chính và thước đo trên trang 2 đều từ 8 pt. Chỉ số dưới trong công thức nhỏ hơn. Đã sửa caption, bỏ tham chiếu Fig. 1c ở Methods và cập nhật Acknowledgment cho mã vẽ cả ba hình.
+
+Đã chạy `bash paper/build.sh` và `python scripts/paper_figures/check_tables.py`. PDF khổ US Letter có Conclusion ở trang 4, Acknowledgment và 20 tài liệu tham khảo ở trang 5. T3 vẫn chờ tác giả xác nhận.
 
 <a id="authors"></a>
 
@@ -233,3 +241,4 @@ Rà soát ngày 12/12/2026. Dùng checklist "VLM figure verification" của plug
 | 24/12/2026 | T4 | Bổ sung email Phạm Huy Hiệu và Lê Duy Dũng từ hồ sơ VinUni. Đã kiểm tra sáu liên kết email và bố cục PDF 4+1 trang. | Theo yêu cầu của tác giả |
 | 24/12/2026 | T4 | Chuyển tên hiển thị sang dạng Chuong Tran Anh, Dang Cao Pham Minh và tương tự cho bốn tác giả còn lại. Giữ tên tiếng Việt để đối chiếu. | Theo mẫu của tác giả |
 | 24/12/2026 | T4 | Đổi sáu tên hiển thị theo mẫu Chuong Anh Tran và Dang Minh Pham Cao. Giữ nguyên thứ tự tác giả và email. | Theo lựa chọn của tác giả |
+| 31/12/2026 | F0, F1 | Dựng lại Fig. 1 từ ca 039, bỏ sơ đồ trùng Methods và đặt bảng điểm dưới bốn lát cắt đã chỉnh sửa. | Bản chỉnh sửa của Codex |
